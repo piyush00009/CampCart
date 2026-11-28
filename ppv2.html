@@ -1,0 +1,1190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampCart | Student Marketplace</title>
+
+<style>
+:root {
+  --blue:#2864dc;
+  --dark:#172554;
+  --bg:#f7f9fd;
+  --muted:#64748b;
+  --border:#e5eaf2;
+  --green:#15966a;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+}
+
+button,input,textarea,select {font:inherit}
+button {cursor:pointer;border:0}
+a {text-decoration:none;color:inherit}
+
+header {
+  height:72px;
+  background:white;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 12px #00000009;
+}
+
+.logo {font-size:27px;font-weight:900}
+.logo span {color:var(--blue)}
+
+nav {display:flex;gap:25px;color:var(--muted);font-size:14px}
+nav a:hover {color:var(--blue)}
+
+.btn {
+  background:var(--blue);
+  color:white;
+  padding:13px 19px;
+  border-radius:9px;
+  font-weight:bold;
+}
+
+.btn:hover {background:#194db5}
+
+.hero {
+  background:linear-gradient(120deg,#eaf1ff,#f6f8ff);
+  padding:75px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.hero-content {max-width:590px}
+
+.tag {
+  color:var(--blue);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+
+.hero h1 {
+  font-size:clamp(43px,6vw,68px);
+  line-height:1.1;
+  margin:20px 0;
+}
+
+.hero h1 span {color:var(--blue)}
+
+.hero p {
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.hero-art {
+  width:240px;
+  height:240px;
+  min-width:240px;
+  background:var(--blue);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:105px;
+}
+
+.search {
+  display:flex;
+  padding:7px;
+  background:white;
+  border-radius:10px;
+  max-width:470px;
+}
+
+.search input {
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:12px;
+}
+
+.search button {
+  background:var(--blue);
+  color:white;
+  padding:12px 19px;
+  border-radius:8px;
+}
+
+.section {padding:55px 10%}
+
+.heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.heading h2 {font-size:28px;margin-top:9px}
+
+.categories {
+  display:flex;
+  flex-wrap:wrap;
+  gap:11px;
+}
+
+.category {
+  padding:13px 19px;
+  background:white;
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-radius:9px;
+}
+
+.category.active {
+  background:#eaf1ff;
+  color:var(--blue);
+  border-color:var(--blue);
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+
+.product-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  transition:.2s;
+}
+
+.product-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 25px #17255410;
+}
+
+.product-image {
+  height:190px;
+  background:#eaf1ff;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.product-info {padding:17px}
+
+.product-category {
+  font-size:11px;
+  font-weight:bold;
+  color:var(--blue);
+}
+
+.product-info h3 {margin:10px 0}
+
+.price {font-size:23px;font-weight:800}
+
+.seller {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:9px;
+}
+
+.card-actions {
+  display:flex;
+  gap:8px;
+  margin-top:15px;
+}
+
+.card-actions button {
+  flex:1;
+  padding:11px 7px;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:12px;
+}
+
+.view-btn {background:#eaf1ff;color:var(--blue)}
+.chat-btn {background:var(--blue);color:white}
+
+.empty {
+  grid-column:1/-1;
+  text-align:center;
+  padding:55px 15px;
+  background:white;
+  border:1px dashed #cbd5e1;
+  border-radius:12px;
+  color:var(--muted);
+}
+
+.empty .emoji {font-size:45px;margin-bottom:15px}
+
+.sell-section {
+  margin:15px 10% 60px;
+  padding:35px;
+  background:var(--dark);
+  color:white;
+  border-radius:16px;
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  gap:35px;
+}
+
+.sell-section h2 {font-size:29px;margin:14px 0}
+.sell-section p {color:#cbd5e1;line-height:1.7}
+
+.sell-form {display:flex;flex-direction:column;gap:12px}
+
+.sell-form input,
+.sell-form select,
+.sell-form textarea {
+  padding:13px;
+  border:0;
+  outline:0;
+  border-radius:8px;
+  width:100%;
+}
+
+.sell-form textarea {resize:vertical;min-height:75px}
+
+.sell-form button {
+  background:#3978f1;
+  color:white;
+  padding:14px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.photo-box {
+  background:#ffffff16;
+  border:1px dashed #8fa8db;
+  padding:16px;
+  border-radius:9px;
+}
+
+.photo-buttons {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.photo-buttons button {
+  background:white;
+  color:var(--blue);
+  padding:11px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+#photoPreview {
+  width:100%;
+  max-height:190px;
+  object-fit:contain;
+  margin-top:12px;
+  border-radius:8px;
+  display:none;
+  background:#fff;
+}
+
+.phone-input {
+  display:flex;
+  gap:7px;
+}
+
+.phone-input span {
+  background:white;
+  color:var(--dark);
+  padding:13px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+.phone-input input {min-width:0}
+
+.my-listings {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:10px;
+}
+
+.small-btn {
+  background:#eaf1ff;
+  color:var(--blue);
+  padding:10px;
+  border-radius:7px;
+  font-weight:bold;
+}
+
+footer {
+  padding:28px 10%;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Modal */
+
+.modal {
+  position:fixed;
+  inset:0;
+  background:#0009;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  z-index:30;
+}
+
+.modal.show {display:flex}
+
+.modal-content {
+  background:white;
+  border-radius:15px;
+  padding:25px;
+  width:100%;
+  max-width:450px;
+  max-height:90vh;
+  overflow:auto;
+  position:relative;
+}
+
+.close {
+  position:absolute;
+  top:12px;
+  right:17px;
+  font-size:26px;
+  background:none;
+  color:var(--muted);
+}
+
+.modal-image {
+  height:200px;
+  background:#eaf1ff;
+  border-radius:10px;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  margin-bottom:17px;
+}
+
+.modal-image img {width:100%;height:100%;object-fit:contain}
+
+.modal-content h2 {margin:12px 0}
+.modal-content p {color:var(--muted);line-height:1.7;margin:10px 0}
+
+/* Chat */
+
+.chat-window {
+  max-width:480px;
+  height:570px;
+  display:flex;
+  flex-direction:column;
+  padding:0;
+  overflow:hidden;
+}
+
+.chat-header {
+  padding:18px;
+  background:#eaf1ff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.chat-header p {font-size:12px;color:var(--muted);margin-top:5px}
+
+.chat-messages {
+  flex:1;
+  overflow-y:auto;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  background:#f8fafc;
+}
+
+.message {
+  max-width:78%;
+  padding:11px 13px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+
+.message.mine {
+  background:#dce9ff;
+  align-self:flex-end;
+  border-bottom-right-radius:3px;
+}
+
+.message.theirs {
+  background:white;
+  align-self:flex-start;
+  border-bottom-left-radius:3px;
+}
+
+.message small {
+  display:block;
+  margin-top:5px;
+  color:#64748b;
+  font-size:10px;
+}
+
+.chat-input {
+  display:flex;
+  padding:12px;
+  gap:8px;
+  border-top:1px solid var(--border);
+}
+
+.chat-input input {
+  flex:1;
+  min-width:0;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px;
+  outline:none;
+}
+
+.chat-input button {
+  background:var(--blue);
+  color:white;
+  padding:12px;
+  border-radius:9px;
+}
+
+.chat-note {
+  font-size:11px;
+  text-align:center;
+  color:var(--muted);
+  padding:8px;
+  background:white;
+}
+
+footer .logo {color:var(--dark)}
+
+@media(max-width:800px) {
+  nav {display:none}
+  header {padding:0 5%}
+  .hero {padding:60px 7%}
+  .hero-art {width:180px;height:180px;min-width:180px;font-size:75px}
+  .section {padding:40px 7%}
+  .product-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sell-section {margin:15px 7% 45px;grid-template-columns:1fr;padding:25px}
+  footer {padding:25px 7%}
+}
+
+@media(max-width:520px) {
+  .hero-art {display:none}
+  .hero h1 {font-size:47px}
+  .product-grid {grid-template-columns:1fr}
+  .chat-window {height:85vh}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#">campcart<span>.</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#marketplace">Marketplace</a>
+    <a href="#sell">Sell</a>
+  </nav>
+  <a href="#sell" class="btn">+ Sell Item</a>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <span class="tag">🎓 YOUR COLLEGE. YOUR MARKETPLACE.</span>
+    <h1>Buy Smart.<br><span>Sell Easy.</span></h1>
+    <p>
+      Discover affordable books, electronics and hostel essentials.
+      Buy and sell directly with fellow students.
+    </p>
+    <div class="search">
+      <input id="searchInput" placeholder="Search for anything...">
+      <button id="searchButton">Search</button>
+    </div>
+  </div>
+  <div class="hero-art">🛍️</div>
+</section>
+
+<section class="section" id="categories">
+  <span class="tag">EXPLORE</span>
+  <div class="heading">
+    <h2>Browse Categories</h2>
+  </div>
+  <div class="categories">
+    <button class="category active" data-cat="All">✨ All</button>
+    <button class="category" data-cat="Books">📚 Books</button>
+    <button class="category" data-cat="Electronics">💻 Electronics</button>
+    <button class="category" data-cat="Hostel">🛏️ Hostel</button>
+    <button class="category" data-cat="Accessories">🎒 Accessories</button>
+  </div>
+</section>
+
+<section class="section" id="marketplace">
+  <div class="heading">
+    <div>
+      <span class="tag">STUDENT MARKETPLACE</span>
+      <h2>Available Products</h2>
+    </div>
+    <span id="count">0 items</span>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="section" id="sell">
+  <div class="sell-section">
+    <div>
+      <span class="tag">SELL ON CAMPCART</span>
+      <h2>Give your unused items a new home.</h2>
+      <p>
+        Upload a photo, add your price and connect
+        privately with interested students.
+      </p>
+    </div>
+
+    <form class="sell-form" id="sellForm">
+      <input id="productName" placeholder="Product name" maxlength="60" required>
+
+      <input id="productPrice" type="number" min="1" placeholder="Price in ₹" required>
+
+      <select id="productCategory" required>
+        <option value="">Select category</option>
+        <option>Books</option>
+        <option>Electronics</option>
+        <option>Hostel</option>
+        <option>Accessories</option>
+      </select>
+
+      <textarea id="productDescription" placeholder="Describe your item"></textarea>
+
+      <input id="sellerName" placeholder="Your name" maxlength="40" required>
+
+      <div class="phone-input">
+        <span>🇮🇳 +91</span>
+        <input id="sellerPhone" type="tel" inputmode="numeric"
+          maxlength="10" placeholder="10-digit mobile number" required>
+      </div>
+
+      <div class="photo-box">
+        <strong>📸 Product Photo</strong>
+        <p style="color:#dbeafe;font-size:12px;margin-top:7px">
+          Take a fresh photo or choose an existing one.
+        </p>
+
+        <div class="photo-buttons">
+          <button type="button" id="cameraButton">📷 Take Photo</button>
+          <button type="button" id="galleryButton">🖼️ Gallery</button>
+        </div>
+
+        <input id="cameraInput" type="file" accept="image/*"
+          capture="environment" hidden>
+        <input id="galleryInput" type="file" accept="image/*" hidden>
+
+        <img id="photoPreview" alt="Product photo preview">
+      </div>
+
+      <button type="submit">Publish Product →</button>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="myListings">
+  <div class="my-listings">
+    <div>
+      <span class="tag">YOUR PRODUCTS</span>
+      <h2 style="margin-top:8px">My Listings</h2>
+    </div>
+    <span id="myCount"></span>
+  </div>
+  <div class="product-grid" id="myGrid"></div>
+</section>
+
+<footer>
+  <a class="logo" href="#">campcart<span>.</span></a>
+  <p>Made for students, by students. © 2026</p>
+</footer>
+
+<!-- Product details -->
+
+<div class="modal" id="productModal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal('productModal')">×</button>
+    <div class="modal-image" id="detailImage"></div>
+    <span class="tag" id="detailCategory"></span>
+    <h2 id="detailName"></h2>
+    <h2 id="detailPrice"></h2>
+    <p id="detailDescription"></p>
+    <p id="detailSeller"></p>
+    <button class="btn" style="width:100%;margin-top:15px"
+      id="detailChatButton">💬 Chat with Seller</button>
+  </div>
+</div>
+
+<!-- Chat interface -->
+
+<div class="modal" id="chatModal">
+  <div class="modal-content chat-window">
+    <div class="chat-header">
+      <div>
+        <strong id="chatTitle">CampCart Chat</strong>
+        <p>Private conversation interface</p>
+      </div>
+      <button class="close" onclick="closeModal('chatModal')">×</button>
+    </div>
+
+    <div class="chat-note">
+      Demo mode: messages are saved in this browser only.
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <form class="chat-input" id="chatForm">
+      <input id="chatInput" placeholder="Write a message..." maxlength="1000" required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ==================================
+// CAMPCART APPLICATION
+// ==================================
+
+// No fake products.
+let products = load("campcart-products",[]);
+let conversations = load("campcart-chats",{});
+
+let activeCategory = "All";
+let activeProduct = null;
+let activeChatKey = null;
+let selectedPhoto = null;
+
+function load(key,fallback) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key));
+    return value ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  } catch {
+    alert("Browser storage is full. Try a smaller photo.");
+    return false;
+  }
+}
+
+// ==================================
+// CAMERA AND GALLERY
+// ==================================
+
+const cameraInput = document.getElementById("cameraInput");
+const galleryInput = document.getElementById("galleryInput");
+
+document.getElementById("cameraButton").onclick = () => {
+  cameraInput.click();
+};
+
+document.getElementById("galleryButton").onclick = () => {
+  galleryInput.click();
+};
+
+function compressPhoto(file) {
+  return new Promise((resolve,reject) => {
+    if(!file || !file.type.startsWith("image/")) {
+      reject(new Error("Invalid image"));
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const img = new Image();
+
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = Math.min(900/img.width,900/img.height,1);
+
+        canvas.width = Math.round(img.width*scale);
+        canvas.height = Math.round(img.height*scale);
+
+        canvas.getContext("2d").drawImage(
+          img,0,0,canvas.width,canvas.height
+        );
+
+        resolve(canvas.toDataURL("image/jpeg",0.65));
+      };
+
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhoto(file) {
+  if(!file) return;
+
+  if(file.size > 8*1024*1024) {
+    alert("Choose a photo smaller than 8 MB.");
+    return;
+  }
+
+  try {
+    selectedPhoto = await compressPhoto(file);
+    const preview = document.getElementById("photoPreview");
+    preview.src = selectedPhoto;
+    preview.style.display = "block";
+  } catch {
+    alert("Unable to open this photo.");
+  }
+}
+
+cameraInput.addEventListener("change",e => {
+  handlePhoto(e.target.files[0]);
+});
+
+galleryInput.addEventListener("change",e => {
+  handlePhoto(e.target.files[0]);
+});
+
+// ==================================
+// ADD NEW PRODUCT
+// ==================================
+
+document.getElementById("sellForm").addEventListener("submit",e => {
+  e.preventDefault();
+
+  const name = document.getElementById("productName").value.trim();
+  const price = Number(document.getElementById("productPrice").value);
+  const category = document.getElementById("productCategory").value;
+  const description = document.getElementById("productDescription").value.trim();
+  const seller = document.getElementById("sellerName").value.trim();
+  const phone = document.getElementById("sellerPhone").value.replace(/\D/g,"");
+
+  if(!name || !seller || !category || !Number.isFinite(price) || price <= 0) {
+    alert("Enter valid product details.");
+    return;
+  }
+
+  if(!/^[6-9]\d{9}$/.test(phone)) {
+    alert("Enter a valid Indian mobile number.");
+    return;
+  }
+
+  if(!selectedPhoto) {
+    alert("Please take or select a product photo.");
+    return;
+  }
+
+  const product = {
+    id:Date.now(),
+    name,
+    price,
+    category,
+    description,
+    seller,
+    phone,
+    image:selectedPhoto,
+    status:"available",
+    createdAt:new Date().toISOString()
+  };
+
+  products.unshift(product);
+
+  if(!save("campcart-products",products)) {
+    products.shift();
+    return;
+  }
+
+  e.target.reset();
+  selectedPhoto = null;
+
+  document.getElementById("photoPreview").style.display="none";
+  document.getElementById("photoPreview").src="";
+  cameraInput.value="";
+  galleryInput.value="";
+
+  activeCategory = "All";
+  document.getElementById("searchInput").value="";
+
+  document.querySelectorAll(".category").forEach(b => {
+    b.classList.toggle("active",b.dataset.cat==="All");
+  });
+
+  renderProducts();
+  renderMyListings();
+
+  alert("Product listed successfully!");
+  document.getElementById("marketplace").scrollIntoView({behavior:"smooth"});
+});
+
+// ==================================
+// PRODUCT DISPLAY
+// ==================================
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const query = document.getElementById("searchInput").value.toLowerCase().trim();
+
+  const filtered = products.filter(p => {
+    const text = (p.name+" "+p.category+" "+p.description).toLowerCase();
+
+    return p.status !== "sold" &&
+      text.includes(query) &&
+      (activeCategory==="All" || p.category===activeCategory);
+  });
+
+  grid.innerHTML="";
+  document.getElementById("count").textContent=filtered.length+" items";
+
+  if(filtered.length===0) {
+    grid.innerHTML=`
+      <div class="empty">
+        <div class="emoji">🛍️</div>
+        <h3>No products available yet</h3>
+        <p style="margin-top:9px">Be the first student to list something on CampCart.</p>
+      </div>`;
+    return;
+  }
+
+  filtered.forEach(p => {
+    const card = document.createElement("article");
+    card.className="product-card";
+
+    const image = document.createElement("div");
+    image.className="product-image";
+
+    const img = document.createElement("img");
+    img.src=p.image;
+    img.alt=p.name;
+    image.appendChild(img);
+
+    const info = document.createElement("div");
+    info.className="product-info";
+
+    const category = document.createElement("span");
+    category.className="product-category";
+    category.textContent=p.category;
+
+    const name = document.createElement("h3");
+    name.textContent=p.name;
+
+    const price = document.createElement("div");
+    price.className="price";
+    price.textContent="₹"+p.price;
+
+    const seller = document.createElement("p");
+    seller.className="seller";
+    seller.textContent="Seller: "+p.seller;
+
+    const actions = document.createElement("div");
+    actions.className="card-actions";
+
+    const view = document.createElement("button");
+    view.className="view-btn";
+    view.textContent="View Details";
+    view.onclick=()=>openProduct(p.id);
+
+    const chat = document.createElement("button");
+    chat.className="chat-btn";
+    chat.textContent="💬 Chat";
+    chat.onclick=()=>startChat(p.id);
+
+    actions.append(view,chat);
+    info.append(category,name,price,seller,actions);
+    card.append(image,info);
+    grid.appendChild(card);
+  });
+}
+
+// ==================================
+// CATEGORY FILTER
+// ==================================
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click",() => {
+    document.querySelector(".category.active")?.classList.remove("active");
+    button.classList.add("active");
+
+    activeCategory=button.dataset.cat;
+    renderProducts();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input",renderProducts);
+document.getElementById("searchButton").addEventListener("click",renderProducts);
+
+// ==================================
+// PRODUCT DETAILS
+// ==================================
+
+function openProduct(id) {
+  const p=products.find(x=>x.id===id);
+  if(!p) return;
+
+  activeProduct=id;
+
+  const image=document.getElementById("detailImage");
+  image.innerHTML="";
+
+  const img=document.createElement("img");
+  img.src=p.image;
+  img.alt=p.name;
+  image.appendChild(img);
+
+  document.getElementById("detailCategory").textContent=p.category;
+  document.getElementById("detailName").textContent=p.name;
+  document.getElementById("detailPrice").textContent="₹"+p.price;
+  document.getElementById("detailDescription").textContent=p.description || "No description provided.";
+  document.getElementById("detailSeller").textContent="Listed by "+p.seller;
+
+  document.getElementById("detailChatButton").onclick=()=>startChat(id);
+
+  document.getElementById("productModal").classList.add("show");
+}
+
+// ==================================
+// IN-WEBSITE CHAT
+// ==================================
+
+function startChat(productId) {
+  const p=products.find(x=>x.id===productId);
+  if(!p) return;
+
+  // Local demonstration identity.
+  const buyerName=prompt("Enter your name to start chatting:");
+
+  if(!buyerName || !buyerName.trim()) return;
+
+  if(buyerName.trim().toLowerCase()===p.seller.toLowerCase()) {
+    alert("This is your own listing.");
+    return;
+  }
+
+  closeModal("productModal");
+
+  activeChatKey=productId+"_"+buyerName.trim().toLowerCase();
+
+  document.getElementById("chatTitle").textContent=p.seller+" · "+p.name;
+
+  if(!conversations[activeChatKey]) {
+    conversations[activeChatKey]=[];
+    save("campcart-chats",conversations);
+  }
+
+  renderChat();
+  document.getElementById("chatModal").classList.add("show");
+}
+
+function renderChat() {
+  const area=document.getElementById("chatMessages");
+  area.innerHTML="";
+
+  const messages=conversations[activeChatKey] || [];
+
+  if(messages.length===0) {
+    const empty=document.createElement("p");
+    empty.className="empty";
+    empty.textContent="Start the conversation about this product.";
+    area.appendChild(empty);
+  }
+
+  messages.forEach(m => {
+    const bubble=document.createElement("div");
+    bubble.className="message "+(m.mine?"mine":"theirs");
+
+    const content=document.createElement("div");
+    content.textContent=m.text;
+
+    const time=document.createElement("small");
+    time.textContent=new Date(m.time).toLocaleString("en-IN",{
+      hour:"2-digit",minute:"2-digit"
+    });
+
+    bubble.append(content,time);
+    area.appendChild(bubble);
+  });
+
+  area.scrollTop=area.scrollHeight;
+}
+
+document.getElementById("chatForm").addEventListener("submit",e => {
+  e.preventDefault();
+
+  const input=document.getElementById("chatInput");
+  const text=input.value.trim();
+
+  if(!text || !activeChatKey) return;
+
+  if(!conversations[activeChatKey]) {
+    conversations[activeChatKey]=[];
+  }
+
+  conversations[activeChatKey].push({
+    text,
+    mine:true,
+    time:new Date().toISOString()
+  });
+
+  if(!save("campcart-chats",conversations)) {
+    conversations[activeChatKey].pop();
+    return;
+  }
+
+  input.value="";
+  renderChat();
+});
+
+// ==================================
+// MY LISTINGS
+// ==================================
+
+function renderMyListings() {
+  const grid=document.getElementById("myGrid");
+  grid.innerHTML="";
+
+  document.getElementById("myCount").textContent=products.length+" listed";
+
+  if(products.length===0) {
+    grid.innerHTML='<div class="empty">You have not listed any products yet.</div>';
+    return;
+  }
+
+  products.forEach(p => {
+    const card=document.createElement("article");
+    card.className="product-card";
+
+    const image=document.createElement("div");
+    image.className="product-image";
+
+    const img=document.createElement("img");
+    img.src=p.image;
+    img.alt=p.name;
+    image.appendChild(img);
+
+    const info=document.createElement("div");
+    info.className="product-info";
+
+    const name=document.createElement("h3");
+    name.textContent=p.name;
+
+    const price=document.createElement("p");
+    price.className="price";
+    price.textContent="₹"+p.price;
+
+    const status=document.createElement("p");
+    status.className="seller";
+    status.textContent="Status: "+p.status;
+
+    const actions=document.createElement("div");
+    actions.className="card-actions";
+
+    const sold=document.createElement("button");
+    sold.className="view-btn";
+    sold.textContent=p.status==="sold"?"Mark Available":"Mark Sold";
+
+    sold.onclick=()=>{
+      const old=p.status;
+      p.status=old==="sold"?"available":"sold";
+
+      if(!save("campcart-products",products)) {
+        p.status=old;
+        return;
+      }
+
+      renderProducts();
+      renderMyListings();
+    };
+
+    const remove=document.createElement("button");
+    remove.className="chat-btn";
+    remove.textContent="Delete";
+
+    remove.onclick=()=>{
+      if(!confirm("Delete this listing?")) return;
+
+      const index=products.findIndex(x=>x.id===p.id);
+      const removed=products.splice(index,1)[0];
+
+      if(!save("campcart-products",products)) {
+        products.splice(index,0,removed);
+        return;
+      }
+
+      renderProducts();
+      renderMyListings();
+    };
+
+    actions.append(sold,remove);
+    info.append(name,price,status,actions);
+    card.append(image,info);
+    grid.appendChild(card);
+  });
+}
+
+// ==================================
+// MODAL HELPERS
+// ==================================
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+document.querySelectorAll(".modal").forEach(modal=>{
+  modal.addEventListener("click",e=>{
+    if(e.target===modal) modal.classList.remove("show");
+  });
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") {
+    document.querySelectorAll(".modal.show").forEach(m=>m.classList.remove("show"));
+  }
+});
+
+// INITIALIZE
+
+renderProducts();
+renderMyListings();
+
+</script>
+
+</body>
+</html>
